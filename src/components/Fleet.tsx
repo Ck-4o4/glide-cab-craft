@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Users, Briefcase, Snowflake, Check } from "lucide-react";
+import { Users, Briefcase, Snowflake, Star, ChevronLeft, ChevronRight } from "lucide-react";
 
 const vehicles = [
   {
@@ -11,6 +11,8 @@ const vehicles = [
     luggage: 2,
     ac: true,
     price: "₹12/km",
+    rating: 4.5,
+    reviews: 128,
     features: ["GPS Tracking", "Clean & Sanitized", "Bottled Water"],
     popular: false,
   },
@@ -22,6 +24,8 @@ const vehicles = [
     luggage: 3,
     ac: true,
     price: "₹18/km",
+    rating: 4.8,
+    reviews: 256,
     features: ["Leather Seats", "WiFi", "Phone Charger", "Premium Audio"],
     popular: true,
   },
@@ -33,6 +37,8 @@ const vehicles = [
     luggage: 4,
     ac: true,
     price: "₹25/km",
+    rating: 4.9,
+    reviews: 189,
     features: ["Panoramic Roof", "Massage Seats", "Mini Bar", "Privacy Glass"],
     popular: false,
   },
@@ -44,19 +50,76 @@ const vehicles = [
     luggage: 5,
     ac: true,
     price: "₹22/km",
+    rating: 4.7,
+    reviews: 145,
     features: ["Extra Legroom", "Entertainment System", "Child Seats Available"],
+    popular: false,
+  },
+  {
+    name: "Executive Car",
+    type: "Business",
+    image: "https://images.unsplash.com/photo-1563720360172-67b8f3dce741?w=600&auto=format&fit=crop",
+    passengers: 4,
+    luggage: 3,
+    ac: true,
+    price: "₹30/km",
+    rating: 4.9,
+    reviews: 98,
+    features: ["Professional Driver", "Silent Cabin", "Newspaper & Magazine"],
+    popular: false,
+  },
+  {
+    name: "Compact Hatch",
+    type: "Budget",
+    image: "https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=600&auto=format&fit=crop",
+    passengers: 4,
+    luggage: 1,
+    ac: true,
+    price: "₹9/km",
+    rating: 4.3,
+    reviews: 312,
+    features: ["Fuel Efficient", "City Friendly", "Quick Pickup"],
     popular: false,
   },
 ];
 
 const Fleet = () => {
-  const [activeVehicle, setActiveVehicle] = useState(1);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const scrollToBooking = () => {
     const element = document.querySelector("#booking");
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
+  };
+
+  const scroll = (direction: "left" | "right") => {
+    if (scrollContainerRef.current) {
+      const scrollAmount = 350;
+      scrollContainerRef.current.scrollBy({
+        left: direction === "left" ? -scrollAmount : scrollAmount,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  const renderStars = (rating: number) => {
+    return (
+      <div className="flex items-center gap-1">
+        {[...Array(5)].map((_, i) => (
+          <Star
+            key={i}
+            className={`w-4 h-4 ${
+              i < Math.floor(rating)
+                ? "fill-accent text-accent"
+                : i < rating
+                ? "fill-accent/50 text-accent"
+                : "text-muted-foreground/30"
+            }`}
+          />
+        ))}
+      </div>
+    );
   };
 
   return (
@@ -69,7 +132,7 @@ const Fleet = () => {
 
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-4">
             Our Fleet
           </span>
@@ -81,26 +144,39 @@ const Fleet = () => {
           </p>
         </div>
 
-        {/* Fleet Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Navigation Arrows */}
+        <div className="flex justify-end gap-2 mb-6">
+          <button
+            onClick={() => scroll("left")}
+            className="p-3 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-all duration-300 hover:scale-110"
+            aria-label="Scroll left"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            onClick={() => scroll("right")}
+            className="p-3 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-all duration-300 hover:scale-110"
+            aria-label="Scroll right"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Horizontal Scrollable Fleet */}
+        <div
+          ref={scrollContainerRef}
+          className="flex gap-6 overflow-x-auto pb-6 scrollbar-hide snap-x snap-mandatory"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
           {vehicles.map((vehicle, index) => (
             <div
               key={index}
-              className={`relative group cursor-pointer transition-all duration-500 ${
-                activeVehicle === index ? "lg:-translate-y-4" : ""
-              }`}
-              onClick={() => setActiveVehicle(index)}
+              className="flex-shrink-0 w-[320px] snap-start group"
             >
-              <div
-                className={`relative bg-background rounded-2xl overflow-hidden border-2 transition-all duration-500 ${
-                  activeVehicle === index
-                    ? "border-primary shadow-xl"
-                    : "border-transparent hover:border-primary/30 shadow-md hover:shadow-lg"
-                }`}
-              >
+              <div className="relative bg-background rounded-2xl overflow-hidden border-2 border-transparent hover:border-primary/30 shadow-md hover:shadow-xl transition-all duration-500 h-full">
                 {/* Popular Badge */}
                 {vehicle.popular && (
-                  <div className="absolute top-4 right-4 z-10 px-3 py-1 gradient-primary rounded-full text-xs font-semibold text-secondary">
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 gradient-primary rounded-full text-xs font-semibold text-primary-foreground">
                     Most Popular
                   </div>
                 )}
@@ -116,17 +192,24 @@ const Fleet = () => {
                 </div>
 
                 {/* Content */}
-                <div className="p-6">
-                  <div className="flex items-center justify-between mb-3">
+                <div className="p-5">
+                  <div className="flex items-center justify-between mb-2">
                     <div>
                       <p className="text-xs text-primary font-semibold uppercase tracking-wider">
                         {vehicle.type}
                       </p>
-                      <h3 className="text-xl font-bold">{vehicle.name}</h3>
+                      <h3 className="text-lg font-bold">{vehicle.name}</h3>
                     </div>
                     <div className="text-right">
-                      <p className="text-2xl font-bold text-primary">{vehicle.price}</p>
+                      <p className="text-xl font-bold text-primary">{vehicle.price}</p>
                     </div>
+                  </div>
+
+                  {/* Rating */}
+                  <div className="flex items-center gap-2 mb-4">
+                    {renderStars(vehicle.rating)}
+                    <span className="text-sm font-semibold text-foreground">{vehicle.rating}</span>
+                    <span className="text-sm text-muted-foreground">({vehicle.reviews} reviews)</span>
                   </div>
 
                   {/* Specs */}
@@ -140,30 +223,28 @@ const Fleet = () => {
                       <span className="text-sm">{vehicle.luggage}</span>
                     </div>
                     {vehicle.ac && (
-                      <div className="flex items-center gap-1">
-                        <Snowflake className="w-4 h-4 text-blue-500" />
+                      <div className="flex items-center gap-1 text-primary">
+                        <Snowflake className="w-4 h-4" />
                         <span className="text-sm">AC</span>
                       </div>
                     )}
                   </div>
 
-                  {/* Features */}
-                  <div className="space-y-2 mb-6">
-                    {vehicle.features.slice(0, 3).map((feature, i) => (
-                      <div key={i} className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <Check className="w-4 h-4 text-accent-foreground" />
+                  {/* Features Tags */}
+                  <div className="flex flex-wrap gap-2 mb-5">
+                    {vehicle.features.slice(0, 2).map((feature, i) => (
+                      <span
+                        key={i}
+                        className="px-2 py-1 text-xs rounded-full bg-muted text-muted-foreground"
+                      >
                         {feature}
-                      </div>
+                      </span>
                     ))}
                   </div>
 
                   <Button
                     onClick={scrollToBooking}
-                    className={`w-full font-semibold transition-all duration-300 ${
-                      activeVehicle === index
-                        ? "gradient-primary text-secondary"
-                        : "bg-secondary text-secondary-foreground hover:bg-secondary/90"
-                    }`}
+                    className="w-full font-semibold gradient-primary text-primary-foreground transition-all duration-300 hover:scale-[1.02]"
                   >
                     Book Now
                   </Button>
