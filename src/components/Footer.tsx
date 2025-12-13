@@ -1,5 +1,6 @@
-import { Car, Facebook, Twitter, Instagram, Linkedin, ArrowUp } from "lucide-react";
+import { Facebook, Twitter, Instagram, Linkedin, ArrowUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logo from "@/assets/kanha-cabs-logo.jpeg";
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -57,11 +58,9 @@ const Footer = () => {
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-6">
-              <div className="w-12 h-12 gradient-primary rounded-xl flex items-center justify-center shadow-md">
-                <Car className="w-7 h-7 text-secondary" />
-              </div>
+              <img src={logo} alt="Kanha Cabs Logo" className="w-12 h-12 rounded-xl object-cover shadow-md" />
               <div>
-                <h3 className="text-xl font-bold font-serif">Swift Rides</h3>
+                <h3 className="text-xl font-bold font-serif">Kanha Cabs</h3>
                 <p className="text-xs text-secondary-foreground/60 uppercase tracking-wider">Premium Travel</p>
               </div>
             </div>
@@ -136,7 +135,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-secondary-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-secondary-foreground/60 text-sm">
-            © {new Date().getFullYear()} Swift Rides. All rights reserved.
+            © {new Date().getFullYear()} Kanha Cabs. All rights reserved.
           </p>
           <div className="flex items-center gap-6 text-sm text-secondary-foreground/60">
             <a href="#" className="hover:text-primary transition-colors">Terms</a>
