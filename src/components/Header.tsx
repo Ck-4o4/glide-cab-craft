@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Phone, Menu, X } from "lucide-react";
-import logo from "@/assets/logo.jpeg";
+import { Phone, Menu, X, Car } from "lucide-react";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -41,10 +40,12 @@ const Header = () => {
       }`}
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
-        <div className="flex items-center gap-3 cursor-pointer" onClick={() => scrollToSection("#home")}>
-          <img src={logo} alt="Kanha Cabs Logo" className="w-14 h-14 rounded-full object-cover shadow-md" />
+        <div className="flex items-center gap-2 cursor-pointer" onClick={() => scrollToSection("#home")}>
+          <div className="w-12 h-12 gradient-primary rounded-xl flex items-center justify-center shadow-md">
+            <Car className="w-7 h-7 text-secondary" />
+          </div>
           <div>
-            <h1 className="text-xl font-bold text-foreground font-serif">Kanha Cabs</h1>
+            <h1 className="text-xl font-bold text-foreground font-serif">Swift Rides</h1>
             <p className="text-xs text-muted-foreground uppercase tracking-wider">Premium Travel</p>
           </div>
         </div>

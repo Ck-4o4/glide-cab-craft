@@ -6,33 +6,33 @@
 
 @layer base {
   :root {
-    --background: 210 20% 98%;
-    --foreground: 210 50% 15%;
+    --background: 45 20% 97%;
+    --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 210 50% 15%;
+    --card-foreground: 222 47% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 210 50% 15%;
+    --popover-foreground: 222 47% 11%;
 
-    --primary: 200 85% 45%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 45 93% 47%;
+    --primary-foreground: 222 47% 11%;
 
-    --secondary: 210 50% 15%;
+    --secondary: 222 47% 11%;
     --secondary-foreground: 45 93% 97%;
 
-    --muted: 210 20% 92%;
-    --muted-foreground: 210 20% 40%;
+    --muted: 45 20% 90%;
+    --muted-foreground: 222 20% 40%;
 
-    --accent: 45 80% 50%;
-    --accent-foreground: 210 50% 15%;
+    --accent: 142 76% 36%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 20% 88%;
-    --input: 210 20% 88%;
-    --ring: 200 85% 45%;
+    --border: 45 20% 85%;
+    --input: 45 20% 85%;
+    --ring: 45 93% 47%;
 
     --radius: 0.75rem;
 
@@ -63,33 +63,33 @@
   }
 
   .dark {
-    --background: 210 50% 6%;
-    --foreground: 210 20% 95%;
+    --background: 222 47% 6%;
+    --foreground: 45 20% 95%;
 
-    --card: 210 50% 10%;
-    --card-foreground: 210 20% 95%;
+    --card: 222 47% 10%;
+    --card-foreground: 45 20% 95%;
 
-    --popover: 210 50% 10%;
-    --popover-foreground: 210 20% 95%;
+    --popover: 222 47% 10%;
+    --popover-foreground: 45 20% 95%;
 
-    --primary: 200 85% 55%;
-    --primary-foreground: 210 50% 6%;
+    --primary: 45 93% 55%;
+    --primary-foreground: 222 47% 6%;
 
-    --secondary: 210 20% 90%;
-    --secondary-foreground: 210 50% 6%;
+    --secondary: 45 20% 90%;
+    --secondary-foreground: 222 47% 6%;
 
-    --muted: 210 30% 20%;
-    --muted-foreground: 210 20% 70%;
+    --muted: 222 30% 20%;
+    --muted-foreground: 45 20% 70%;
 
-    --accent: 45 80% 55%;
-    --accent-foreground: 210 50% 6%;
+    --accent: 142 76% 45%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 30% 20%;
-    --input: 210 30% 20%;
-    --ring: 200 85% 55%;
+    --border: 222 30% 20%;
+    --input: 222 30% 20%;
+    --ring: 45 93% 55%;
 
     --sidebar-background: 222 47% 8%;
     --sidebar-foreground: 45 20% 95%;
@@ -124,7 +124,7 @@
 
 @layer utilities {
   .text-gradient {
-    @apply bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-primary via-amber-500 to-primary bg-clip-text text-transparent;
   }
 
   .animate-float {
@@ -168,7 +168,7 @@
   }
 
   .gradient-primary {
-    @apply bg-gradient-to-r from-primary to-accent;
+    @apply bg-gradient-to-r from-primary to-amber-500;
   }
 
   .gradient-dark {
