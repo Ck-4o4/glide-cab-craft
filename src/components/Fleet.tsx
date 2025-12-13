@@ -4,47 +4,69 @@ import { Users, Briefcase, Snowflake, Check } from "lucide-react";
 
 const vehicles = [
   {
-    name: "Swift Sedan",
-    type: "Economy",
-    image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&auto=format&fit=crop",
+    name: "Maruti Swift",
+    type: "Hatchback",
+    image: "https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=600&auto=format&fit=crop",
     passengers: 4,
     luggage: 2,
     ac: true,
-    price: "₹12/km",
+    price: "₹10/km",
     features: ["GPS Tracking", "Clean & Sanitized", "Bottled Water"],
     popular: false,
   },
   {
-    name: "Premium Sedan",
-    type: "Comfort",
-    image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&auto=format&fit=crop",
-    passengers: 4,
+    name: "Maruti Ertiga",
+    type: "MPV",
+    image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&auto=format&fit=crop",
+    passengers: 7,
     luggage: 3,
     ac: true,
-    price: "₹18/km",
-    features: ["Leather Seats", "WiFi", "Phone Charger", "Premium Audio"],
+    price: "₹14/km",
+    features: ["Extra Legroom", "WiFi", "Phone Charger", "Family Friendly"],
     popular: true,
   },
   {
-    name: "Luxury SUV",
-    type: "Premium",
-    image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&auto=format&fit=crop",
-    passengers: 6,
+    name: "Toyota Innova",
+    type: "Premium MPV",
+    image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=600&auto=format&fit=crop",
+    passengers: 7,
     luggage: 4,
     ac: true,
-    price: "₹25/km",
-    features: ["Panoramic Roof", "Massage Seats", "Mini Bar", "Privacy Glass"],
+    price: "₹18/km",
+    features: ["Premium Comfort", "Entertainment System", "Captain Seats"],
     popular: false,
   },
   {
-    name: "Family Van",
-    type: "Spacious",
-    image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&auto=format&fit=crop",
+    name: "Maruti Dzire",
+    type: "Sedan",
+    image: "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=600&auto=format&fit=crop",
+    passengers: 4,
+    luggage: 3,
+    ac: true,
+    price: "₹12/km",
+    features: ["Spacious Boot", "Comfortable Seats", "Clean Interior"],
+    popular: false,
+  },
+  {
+    name: "Kia Carens",
+    type: "Premium MPV",
+    image: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=600&auto=format&fit=crop",
+    passengers: 6,
+    luggage: 3,
+    ac: true,
+    price: "₹16/km",
+    features: ["Sunroof", "Ventilated Seats", "Premium Audio"],
+    popular: false,
+  },
+  {
+    name: "Toyota Crysta",
+    type: "Luxury MPV",
+    image: "https://images.unsplash.com/photo-1606611013016-969c19ba27bb?w=600&auto=format&fit=crop",
     passengers: 7,
     luggage: 5,
     ac: true,
     price: "₹22/km",
-    features: ["Extra Legroom", "Entertainment System", "Child Seats Available"],
+    features: ["Luxury Interiors", "Reclining Seats", "Mini Bar", "Privacy Glass"],
     popular: false,
   },
 ];
@@ -82,7 +104,7 @@ const Fleet = () => {
         </div>
 
         {/* Fleet Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {vehicles.map((vehicle, index) => (
             <div
               key={index}

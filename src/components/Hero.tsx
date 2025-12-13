@@ -33,7 +33,7 @@ const Hero = () => {
               style={{ animationDelay: "0.1s" }}
             >
               <span className="w-2 h-2 bg-accent rounded-full animate-pulse" />
-              <span className="text-accent-foreground text-sm font-medium">Your City's Most Trusted Cab Service</span>
+              <span className="text-accent-foreground text-sm font-medium">Kanha Cabs - Your Trusted Travel Partner</span>
             </div>
 
             <h1 
