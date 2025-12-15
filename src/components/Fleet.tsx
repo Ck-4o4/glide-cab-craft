@@ -4,48 +4,15 @@ import { Users, Briefcase, Snowflake, Check } from "lucide-react";
 
 const vehicles = [
   {
-    name: "Maruti Swift",
-    type: "Hatchback",
-    image: "https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=600&auto=format&fit=crop",
-    passengers: 4,
-    luggage: 2,
-    ac: true,
-    price: "₹10/km",
-    features: ["GPS Tracking", "Clean & Sanitized", "Bottled Water"],
-    popular: false,
-  },
-  {
     name: "Maruti Ertiga",
     type: "MPV",
     image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&auto=format&fit=crop",
     passengers: 7,
     luggage: 3,
     ac: true,
-    price: "₹14/km",
-    features: ["Extra Legroom", "WiFi", "Phone Charger", "Family Friendly"],
+    price: "₹13/km",
+    features: ["Extra Legroom", "Family Friendly", "Spacious Interior"],
     popular: true,
-  },
-  {
-    name: "Toyota Innova",
-    type: "Premium MPV",
-    image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=600&auto=format&fit=crop",
-    passengers: 7,
-    luggage: 4,
-    ac: true,
-    price: "₹18/km",
-    features: ["Premium Comfort", "Entertainment System", "Captain Seats"],
-    popular: false,
-  },
-  {
-    name: "Maruti Dzire",
-    type: "Sedan",
-    image: "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=600&auto=format&fit=crop",
-    passengers: 4,
-    luggage: 3,
-    ac: true,
-    price: "₹12/km",
-    features: ["Spacious Boot", "Comfortable Seats", "Clean Interior"],
-    popular: false,
   },
   {
     name: "Kia Carens",
@@ -54,7 +21,7 @@ const vehicles = [
     passengers: 6,
     luggage: 3,
     ac: true,
-    price: "₹16/km",
+    price: "₹14/km",
     features: ["Sunroof", "Ventilated Seats", "Premium Audio"],
     popular: false,
   },
@@ -65,8 +32,30 @@ const vehicles = [
     passengers: 7,
     luggage: 5,
     ac: true,
-    price: "₹22/km",
-    features: ["Luxury Interiors", "Reclining Seats", "Mini Bar", "Privacy Glass"],
+    price: "₹20/km",
+    features: ["Luxury Interiors", "Reclining Seats", "Premium Comfort"],
+    popular: false,
+  },
+  {
+    name: "Force Traveller",
+    type: "Tempo Traveller",
+    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&auto=format&fit=crop",
+    passengers: 12,
+    luggage: 8,
+    ac: true,
+    price: "₹29/km",
+    features: ["Group Travel", "Ample Space", "Long Distance Ready"],
+    popular: false,
+  },
+  {
+    name: "Force Urbania",
+    type: "Premium Van",
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&auto=format&fit=crop",
+    passengers: 17,
+    luggage: 10,
+    ac: true,
+    price: "₹32/km",
+    features: ["Large Groups", "Premium Seating", "Maximum Comfort"],
     popular: false,
   },
 ];
@@ -104,7 +93,7 @@ const Fleet = () => {
         </div>
 
         {/* Fleet Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
           {vehicles.map((vehicle, index) => (
             <div
               key={index}

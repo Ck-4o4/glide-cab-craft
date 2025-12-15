@@ -34,9 +34,9 @@ const services = [
   },
   {
     icon: Clock,
-    title: "Hourly Rentals",
-    description: "Book a cab for multiple stops or errands. Perfect for shopping trips or business meetings.",
-    features: ["Flexible hours", "Multiple stops", "Waiting included"],
+    title: "Mileage Rentals",
+    description: "Affordable per-kilometer pricing for all your travel needs. Pay only for the distance you travel.",
+    features: ["Transparent pricing", "No hidden charges", "Best rates guaranteed"],
   },
 ];
 

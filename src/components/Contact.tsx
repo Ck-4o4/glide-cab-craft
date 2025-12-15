@@ -10,17 +10,17 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Visit Us",
-    details: ["123 Business District", "City Center, State 12345"],
+    details: ["Joggers Park", "Jamnagar, Gujarat"],
   },
   {
     icon: Phone,
     title: "Call Us",
-    details: ["+91 98765 43210", "+91 98765 43211"],
+    details: ["+91 72030 99935"],
   },
   {
     icon: Mail,
     title: "Email Us",
-    details: ["info@swiftrides.com", "support@swiftrides.com"],
+    details: ["info@kanhacabs.com"],
   },
   {
     icon: Clock,
@@ -108,7 +108,7 @@ const Contact = () => {
                     asChild
                     className="bg-accent text-accent-foreground hover:bg-accent/90"
                   >
-                    <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer">
+                    <a href="https://wa.me/917203099935" target="_blank" rel="noopener noreferrer">
                       Chat Now
                     </a>
                   </Button>
