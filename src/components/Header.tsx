@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Phone, Menu, X } from "lucide-react";
 import logo from "@/assets/kanha-cabs-logo.jpeg";
@@ -6,6 +7,8 @@ import logo from "@/assets/kanha-cabs-logo.jpeg";
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,18 +19,28 @@ const Header = () => {
   }, []);
 
   const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "Services", href: "#services" },
-    { name: "Our Fleet", href: "#fleet" },
-    { name: "Book Now", href: "#booking" },
-    { name: "Testimonials", href: "#testimonials" },
-    { name: "Contact", href: "#contact" },
+    { name: "Home", href: "/" },
+    { name: "Services", href: "/#services" },
+    { name: "Our Fleet", href: "/fleet" },
+    { name: "Book Now", href: "/#booking" },
+    { name: "Testimonials", href: "/#testimonials" },
+    { name: "Contact", href: "/contact" },
   ];
 
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+  const handleNavClick = (href: string) => {
+    if (href.startsWith("/#")) {
+      if (location.pathname === "/") {
+        const element = document.querySelector(href.slice(1));
+        if (element) element.scrollIntoView({ behavior: "smooth" });
+      } else {
+        navigate("/");
+        setTimeout(() => {
+          const element = document.querySelector(href.slice(1));
+          if (element) element.scrollIntoView({ behavior: "smooth" });
+        }, 100);
+      }
+    } else {
+      navigate(href);
     }
     setIsMobileMenuOpen(false);
   };
@@ -41,7 +54,7 @@ const Header = () => {
       }`}
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
-        <div className="flex items-center gap-2 cursor-pointer" onClick={() => scrollToSection("#home")}>
+        <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate("/")}>
           <img src={logo} alt="Kanha Cabs Logo" className="w-12 h-12 rounded-xl object-cover shadow-md" />
           <div>
             <h1 className="text-xl font-bold text-foreground font-serif">Kanha Cabs</h1>
@@ -54,7 +67,7 @@ const Header = () => {
           {navLinks.map((link) => (
             <button
               key={link.name}
-              onClick={() => scrollToSection(link.href)}
+              onClick={() => handleNavClick(link.href)}
               className="text-foreground/80 hover:text-primary font-medium transition-colors duration-300 relative group"
             >
               {link.name}
@@ -65,12 +78,12 @@ const Header = () => {
 
         {/* CTA Buttons */}
         <div className="hidden lg:flex items-center gap-4">
-          <a href="tel:+919876543210" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
+          <a href="tel:+917203099935" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
             <Phone className="w-4 h-4" />
-            <span className="font-semibold">+91 98765 43210</span>
+            <span className="font-semibold">+91 72030 99935</span>
           </a>
           <Button
-            onClick={() => scrollToSection("#booking")}
+            onClick={() => handleNavClick("/#booking")}
             className="gradient-primary text-secondary font-semibold px-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
           >
             Book a Ride
@@ -96,18 +109,18 @@ const Header = () => {
           {navLinks.map((link) => (
             <button
               key={link.name}
-              onClick={() => scrollToSection(link.href)}
+              onClick={() => handleNavClick(link.href)}
               className="text-foreground hover:text-primary font-medium py-2 text-left transition-colors"
             >
               {link.name}
             </button>
           ))}
-          <a href="tel:+919876543210" className="flex items-center gap-2 text-foreground py-2">
+          <a href="tel:+917203099935" className="flex items-center gap-2 text-foreground py-2">
             <Phone className="w-4 h-4" />
-            <span className="font-semibold">+91 98765 43210</span>
+            <span className="font-semibold">+91 72030 99935</span>
           </a>
           <Button
-            onClick={() => scrollToSection("#booking")}
+            onClick={() => handleNavClick("/#booking")}
             className="gradient-primary text-secondary font-semibold w-full"
           >
             Book a Ride
