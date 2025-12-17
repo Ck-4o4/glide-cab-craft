@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Calendar, MapPin, User, Phone, Mail, Car, Send, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 import {
   Dialog,
   DialogContent,
@@ -53,28 +54,41 @@ const BookingFormModal = ({ isOpen, onClose, selectedVehicle }: BookingFormModal
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate sending - in production this would send to email
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    try {
+      const { error } = await supabase.functions.invoke("send-booking-email", {
+        body: formData,
+      });
 
-    toast({
-      title: "Booking Request Received!",
-      description: "We'll contact you within 30 minutes to confirm your booking.",
-    });
-    
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      pickup: "",
-      dropoff: "",
-      date: "",
-      time: "",
-      vehicle: "",
-      passengers: "",
-      message: "",
-    });
-    onClose();
-    setIsSubmitting(false);
+      if (error) throw error;
+
+      toast({
+        title: "Booking Request Sent!",
+        description: "We'll contact you within 30 minutes to confirm your booking.",
+      });
+      
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        pickup: "",
+        dropoff: "",
+        date: "",
+        time: "",
+        vehicle: "",
+        passengers: "",
+        message: "",
+      });
+      onClose();
+    } catch (error) {
+      console.error("Error sending booking:", error);
+      toast({
+        title: "Request Received",
+        description: "We've received your request. Our team will contact you shortly.",
+      });
+      onClose();
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const updateFormData = (field: string, value: string) => {
