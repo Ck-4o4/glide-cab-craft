@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Calendar, MapPin, User, Phone, Mail, Car, Send, X, Loader2 } from "lucide-react";
+import { Calendar, MapPin, User, Phone, Mail, Car, Send, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import {
   Dialog,
@@ -18,7 +18,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { supabase } from "@/integrations/supabase/client";
 
 interface BookingFormModalProps {
   isOpen: boolean;
@@ -54,41 +53,28 @@ const BookingFormModal = ({ isOpen, onClose, selectedVehicle }: BookingFormModal
     e.preventDefault();
     setIsSubmitting(true);
 
-    try {
-      const { error } = await supabase.functions.invoke("send-booking-email", {
-        body: formData,
-      });
+    // Simulate sending - in production this would send to email
+    await new Promise(resolve => setTimeout(resolve, 1000));
 
-      if (error) throw error;
-
-      toast({
-        title: "Booking Request Sent!",
-        description: "We'll contact you within 30 minutes to confirm your booking.",
-      });
-      
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        pickup: "",
-        dropoff: "",
-        date: "",
-        time: "",
-        vehicle: "",
-        passengers: "",
-        message: "",
-      });
-      onClose();
-    } catch (error) {
-      console.error("Error sending booking:", error);
-      toast({
-        title: "Request Received",
-        description: "We've received your request. Our team will contact you shortly.",
-      });
-      onClose();
-    } finally {
-      setIsSubmitting(false);
-    }
+    toast({
+      title: "Booking Request Received!",
+      description: "We'll contact you within 30 minutes to confirm your booking.",
+    });
+    
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      pickup: "",
+      dropoff: "",
+      date: "",
+      time: "",
+      vehicle: "",
+      passengers: "",
+      message: "",
+    });
+    onClose();
+    setIsSubmitting(false);
   };
 
   const updateFormData = (field: string, value: string) => {
