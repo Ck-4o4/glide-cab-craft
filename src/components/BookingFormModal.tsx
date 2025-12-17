@@ -55,17 +55,30 @@ const BookingFormModal = ({ isOpen, onClose, selectedVehicle }: BookingFormModal
     setIsSubmitting(true);
 
     try {
-      const { error } = await supabase.functions.invoke("send-booking-email", {
+      const { data, error } = await supabase.functions.invoke("send-booking-email", {
         body: formData,
       });
 
       if (error) throw error;
 
+      if (!data?.ok) {
+        const description = data?.needsDomainVerification
+          ? "Email sending is blocked until you verify your sending domain in Resend. After verification, set RESEND_FROM_EMAIL to your domain email."
+          : "Email service couldn't send right now. Please try again or contact us on WhatsApp.";
+
+        toast({
+          title: "Booking request not emailed yet",
+          description,
+        });
+
+        return;
+      }
+
       toast({
         title: "Booking Request Sent!",
         description: "We'll contact you within 30 minutes to confirm your booking.",
       });
-      
+
       setFormData({
         name: "",
         email: "",
@@ -82,10 +95,9 @@ const BookingFormModal = ({ isOpen, onClose, selectedVehicle }: BookingFormModal
     } catch (error) {
       console.error("Error sending booking:", error);
       toast({
-        title: "Request Received",
-        description: "We've received your request. Our team will contact you shortly.",
+        title: "Booking request failed",
+        description: "Please try again, or contact us on WhatsApp for faster response.",
       });
-      onClose();
     } finally {
       setIsSubmitting(false);
     }
