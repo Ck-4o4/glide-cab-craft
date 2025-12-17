@@ -1,12 +1,18 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Users, Briefcase, Snowflake, Check } from "lucide-react";
+import BookingFormModal from "./BookingFormModal";
+import marutiErtigaImg from "@/assets/maruti-ertiga.jpg";
+import kiaCarensImg from "@/assets/kia-carens.jpg";
+import toyotaCrystaImg from "@/assets/toyota-crysta.jpg";
+import forceTravellerImg from "@/assets/force-traveller.jpg";
+import forceUrbaniaImg from "@/assets/force-urbania.jpg";
 
 const vehicles = [
   {
     name: "Maruti Ertiga",
     type: "MPV",
-    image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&auto=format&fit=crop",
+    image: marutiErtigaImg,
     passengers: 7,
     luggage: 3,
     ac: true,
@@ -17,7 +23,7 @@ const vehicles = [
   {
     name: "Kia Carens",
     type: "Premium MPV",
-    image: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=600&auto=format&fit=crop",
+    image: kiaCarensImg,
     passengers: 6,
     luggage: 3,
     ac: true,
@@ -28,7 +34,7 @@ const vehicles = [
   {
     name: "Toyota Crysta",
     type: "Luxury MPV",
-    image: "https://images.unsplash.com/photo-1606611013016-969c19ba27bb?w=600&auto=format&fit=crop",
+    image: toyotaCrystaImg,
     passengers: 7,
     luggage: 5,
     ac: true,
@@ -39,7 +45,7 @@ const vehicles = [
   {
     name: "Force Traveller",
     type: "Tempo Traveller",
-    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&auto=format&fit=crop",
+    image: forceTravellerImg,
     passengers: 12,
     luggage: 8,
     ac: true,
@@ -50,7 +56,7 @@ const vehicles = [
   {
     name: "Force Urbania",
     type: "Premium Van",
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&auto=format&fit=crop",
+    image: forceUrbaniaImg,
     passengers: 17,
     luggage: 10,
     ac: true,
@@ -61,13 +67,13 @@ const vehicles = [
 ];
 
 const Fleet = () => {
-  const [activeVehicle, setActiveVehicle] = useState(1);
+  const [activeVehicle, setActiveVehicle] = useState(0);
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [selectedVehicle, setSelectedVehicle] = useState("");
 
-  const scrollToBooking = () => {
-    const element = document.querySelector("#booking");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+  const handleBookNow = (vehicleName: string) => {
+    setSelectedVehicle(vehicleName);
+    setIsBookingOpen(true);
   };
 
   return (
@@ -169,7 +175,10 @@ const Fleet = () => {
                   </div>
 
                   <Button
-                    onClick={scrollToBooking}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleBookNow(vehicle.name);
+                    }}
                     className={`w-full font-semibold transition-all duration-300 ${
                       activeVehicle === index
                         ? "gradient-primary text-secondary"
@@ -184,6 +193,12 @@ const Fleet = () => {
           ))}
         </div>
       </div>
+
+      <BookingFormModal
+        isOpen={isBookingOpen}
+        onClose={() => setIsBookingOpen(false)}
+        selectedVehicle={selectedVehicle}
+      />
     </section>
   );
 };

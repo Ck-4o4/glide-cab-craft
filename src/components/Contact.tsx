@@ -108,7 +108,7 @@ const Contact = () => {
                     asChild
                     className="bg-accent text-accent-foreground hover:bg-accent/90"
                   >
-                    <a href="https://wa.me/917203099935" target="_blank" rel="noopener noreferrer">
+                    <a href="https://api.whatsapp.com/send?phone=7203099935" target="_blank" rel="noopener noreferrer">
                       Chat Now
                     </a>
                   </Button>

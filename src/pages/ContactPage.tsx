@@ -140,7 +140,7 @@ const ContactPage = () => {
                       size="lg"
                       className="bg-green-500 hover:bg-green-600 text-white font-semibold px-8"
                     >
-                      <a href="https://wa.me/917203099935" target="_blank" rel="noopener noreferrer">
+                      <a href="https://api.whatsapp.com/send?phone=7203099935" target="_blank" rel="noopener noreferrer">
                         Chat Now
                         <ArrowRight className="w-5 h-5 ml-2" />
                       </a>

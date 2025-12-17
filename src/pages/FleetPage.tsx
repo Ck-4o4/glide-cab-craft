@@ -3,12 +3,18 @@ import { Button } from "@/components/ui/button";
 import { Users, Briefcase, Snowflake, Check, Phone, ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import BookingFormModal from "@/components/BookingFormModal";
+import marutiErtigaImg from "@/assets/maruti-ertiga.jpg";
+import kiaCarensImg from "@/assets/kia-carens.jpg";
+import toyotaCrystaImg from "@/assets/toyota-crysta.jpg";
+import forceTravellerImg from "@/assets/force-traveller.jpg";
+import forceUrbaniaImg from "@/assets/force-urbania.jpg";
 
 const vehicles = [
   {
     name: "Maruti Ertiga",
     type: "MPV",
-    image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&auto=format&fit=crop",
+    image: marutiErtigaImg,
     passengers: 7,
     luggage: 3,
     ac: true,
@@ -20,7 +26,7 @@ const vehicles = [
   {
     name: "Kia Carens",
     type: "Premium MPV",
-    image: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=800&auto=format&fit=crop",
+    image: kiaCarensImg,
     passengers: 6,
     luggage: 3,
     ac: true,
@@ -32,7 +38,7 @@ const vehicles = [
   {
     name: "Toyota Crysta",
     type: "Luxury MPV",
-    image: "https://images.unsplash.com/photo-1606611013016-969c19ba27bb?w=800&auto=format&fit=crop",
+    image: toyotaCrystaImg,
     passengers: 7,
     luggage: 5,
     ac: true,
@@ -44,7 +50,7 @@ const vehicles = [
   {
     name: "Force Traveller",
     type: "Tempo Traveller",
-    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&auto=format&fit=crop",
+    image: forceTravellerImg,
     passengers: 12,
     luggage: 8,
     ac: true,
@@ -56,7 +62,7 @@ const vehicles = [
   {
     name: "Force Urbania",
     type: "Premium Van",
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&auto=format&fit=crop",
+    image: forceUrbaniaImg,
     passengers: 17,
     luggage: 10,
     ac: true,
@@ -70,6 +76,8 @@ const vehicles = [
 const FleetPage = () => {
   const [selectedVehicle, setSelectedVehicle] = useState<number | null>(null);
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [bookingVehicle, setBookingVehicle] = useState("");
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -94,6 +102,11 @@ const FleetPage = () => {
 
     return () => observer.disconnect();
   }, []);
+
+  const handleBookNow = (vehicleName: string) => {
+    setBookingVehicle(vehicleName);
+    setIsBookingOpen(true);
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -203,13 +216,17 @@ const FleetPage = () => {
                     </div>
 
                     <div className="flex gap-4">
-                      <a href="tel:+917203099935" className="flex-1">
-                        <Button className="w-full gradient-primary text-secondary font-semibold py-6 text-lg group/btn">
-                          Book Now
-                          <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover/btn:translate-x-1" />
-                        </Button>
-                      </a>
-                      <a href="https://wa.me/917203099935" target="_blank" rel="noopener noreferrer">
+                      <Button 
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleBookNow(vehicle.name);
+                        }}
+                        className="flex-1 gradient-primary text-secondary font-semibold py-6 text-lg group/btn"
+                      >
+                        Book Now
+                        <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover/btn:translate-x-1" />
+                      </Button>
+                      <a href="https://api.whatsapp.com/send?phone=7203099935" target="_blank" rel="noopener noreferrer">
                         <Button variant="outline" className="py-6 px-6 border-primary text-primary hover:bg-primary hover:text-secondary">
                           WhatsApp
                         </Button>
@@ -249,6 +266,12 @@ const FleetPage = () => {
       </section>
 
       <Footer />
+
+      <BookingFormModal
+        isOpen={isBookingOpen}
+        onClose={() => setIsBookingOpen(false)}
+        selectedVehicle={bookingVehicle}
+      />
     </div>
   );
 };
