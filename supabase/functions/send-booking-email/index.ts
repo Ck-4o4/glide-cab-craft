@@ -1,6 +1,10 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+const RESEND_FROM_EMAIL =
+  Deno.env.get("RESEND_FROM_EMAIL") ?? "Kanha Cabs <onboarding@resend.dev>";
+const RESEND_TO_EMAIL =
+  Deno.env.get("RESEND_TO_EMAIL") ?? "kanhacabs.service@gmail.com";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -45,6 +49,22 @@ const handler = async (req: Request): Promise<Response> => {
       </table>
     `;
 
+    if (!RESEND_API_KEY) {
+      return new Response(
+        JSON.stringify({
+          ok: false,
+          error: {
+            name: "configuration_error",
+            message: "Email service is not configured yet.",
+          },
+        }),
+        {
+          status: 200,
+          headers: { "Content-Type": "application/json", ...corsHeaders },
+        }
+      );
+    }
+
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -52,31 +72,51 @@ const handler = async (req: Request): Promise<Response> => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Kanha Cabs <onboarding@resend.dev>",
-        to: ["kanhacabs.service@gmail.com"],
+        from: RESEND_FROM_EMAIL,
+        to: [RESEND_TO_EMAIL],
         subject: `New Booking Request - ${booking.name}`,
         html: emailHtml,
       }),
     });
 
     if (!res.ok) {
-      const error = await res.text();
-      console.error("Resend API error:", error);
-      throw new Error(error);
+      let parsed: any = null;
+      try {
+        parsed = await res.json();
+      } catch {
+        parsed = { message: await res.text() };
+      }
+
+      console.error("Resend API error:", parsed);
+
+      return new Response(
+        JSON.stringify({
+          ok: false,
+          error: parsed,
+          needsDomainVerification: parsed?.name === "validation_error",
+        }),
+        {
+          status: 200,
+          headers: { "Content-Type": "application/json", ...corsHeaders },
+        }
+      );
     }
 
     const data = await res.json();
     console.log("Email sent successfully:", data);
 
-    return new Response(JSON.stringify({ success: true, data }), {
+    return new Response(JSON.stringify({ ok: true, data }), {
       status: 200,
       headers: { "Content-Type": "application/json", ...corsHeaders },
     });
   } catch (error: any) {
     console.error("Error sending booking email:", error);
     return new Response(
-      JSON.stringify({ error: error.message }),
-      { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      JSON.stringify({
+        ok: false,
+        error: { name: "runtime_error", message: error?.message ?? "Unknown error" },
+      }),
+      { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
     );
   }
 };
