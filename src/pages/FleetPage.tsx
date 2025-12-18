@@ -4,6 +4,7 @@ import { Users, Briefcase, Snowflake, Check, Phone, ArrowRight } from "lucide-re
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BookingFormModal from "@/components/BookingFormModal";
+import swiftDzireImg from "@/assets/swift-dzire.jpg";
 import marutiErtigaImg from "@/assets/maruti-ertiga.jpg";
 import kiaCarensImg from "@/assets/kia-carens.jpg";
 import toyotaCrystaImg from "@/assets/toyota-crysta.jpg";
@@ -11,6 +12,18 @@ import forceTravellerImg from "@/assets/force-traveller.jpg";
 import forceUrbaniaImg from "@/assets/force-urbania.jpg";
 
 const vehicles = [
+  {
+    name: "Swift Dzire",
+    type: "Sedan",
+    image: swiftDzireImg,
+    passengers: 4,
+    luggage: 2,
+    ac: true,
+    price: "₹10/km",
+    description: "Compact and fuel-efficient sedan perfect for city rides and short trips. Ideal for budget-conscious travelers.",
+    features: ["Fuel Efficient", "Compact & Agile", "Budget Friendly", "Easy Parking", "Smooth Ride"],
+    popular: false,
+  },
   {
     name: "Maruti Ertiga",
     type: "MPV",
