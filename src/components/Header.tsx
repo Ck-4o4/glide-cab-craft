@@ -22,8 +22,8 @@ const Header = () => {
     { name: "Home", href: "/" },
     { name: "Services", href: "/#services" },
     { name: "Our Fleet", href: "/fleet" },
+    { name: "Pricing", href: "/pricing" },
     { name: "Book Now", href: "/#booking" },
-    { name: "Testimonials", href: "/#testimonials" },
     { name: "Contact", href: "/contact" },
   ];
 
