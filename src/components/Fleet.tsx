@@ -103,13 +103,13 @@ const Fleet = () => {
           {vehicles.map((vehicle, index) => (
             <div
               key={index}
-              className={`relative group cursor-pointer transition-all duration-500 ${
+              className={`relative group cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 activeVehicle === index ? "lg:-translate-y-4" : ""
               }`}
               onClick={() => setActiveVehicle(index)}
             >
               <div
-                className={`relative bg-background rounded-2xl overflow-hidden border-2 transition-all duration-500 ${
+                className={`relative bg-background rounded-2xl overflow-hidden border-2 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   activeVehicle === index
                     ? "border-primary shadow-xl"
                     : "border-transparent hover:border-primary/30 shadow-md hover:shadow-lg"
@@ -127,7 +127,7 @@ const Fleet = () => {
                   <img
                     src={vehicle.image}
                     alt={vehicle.name}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
                 </div>

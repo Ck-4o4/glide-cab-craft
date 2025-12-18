@@ -80,7 +80,7 @@ const Testimonials = () => {
         {/* Testimonials Carousel */}
         <div className="max-w-4xl mx-auto relative">
           {/* Main Testimonial */}
-          <div className="bg-card rounded-3xl p-8 md:p-12 shadow-xl border border-border relative overflow-hidden">
+          <div className="bg-card rounded-3xl p-8 md:p-12 shadow-xl border border-border relative overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]">
             {/* Quote Icon */}
             <Quote className="absolute top-8 right-8 w-16 h-16 text-primary/10" />
 
@@ -132,7 +132,7 @@ const Testimonials = () => {
                     setIsAutoPlaying(false);
                     setActiveIndex(index);
                   }}
-                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                  className={`w-3 h-3 rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     activeIndex === index ? "gradient-primary w-8" : "bg-muted hover:bg-muted-foreground/50"
                   }`}
                 />

@@ -68,12 +68,12 @@ const Hero = () => {
             opacity: 0,
             animationFillMode: "forwards"
           }}>
-              <Button onClick={scrollToBooking} size="lg" className="gradient-primary text-secondary font-semibold px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group">
+              <Button onClick={scrollToBooking} size="lg" className="gradient-primary text-secondary font-semibold px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 group">
                 Book Your Ride
-                <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="w-5 h-5 ml-2 transition-transform duration-500 group-hover:translate-x-1" />
               </Button>
-              <Button variant="outline" size="lg" className="font-semibold px-8 py-6 text-lg border-2 hover:bg-accent/10 transition-all duration-300 group" asChild>
-                <a href="tel:+919876543210">
+              <Button variant="outline" size="lg" className="font-semibold px-8 py-6 text-lg border-2 hover:bg-accent/10 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group" asChild>
+                <a href="tel:+917203099935">
                   <Phone className="w-5 h-5 mr-2 text-accent-foreground" />
                   Call Now
                 </a>
