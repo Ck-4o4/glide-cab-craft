@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Plane, Building2, PartyPopper, Briefcase, Car, Clock } from "lucide-react";
+import { Plane, Building2, PartyPopper, Briefcase, Car, Heart } from "lucide-react";
 
 const services = [
   {
@@ -33,10 +33,10 @@ const services = [
     features: ["Multi-day packages", "Rest stops", "Flexible itineraries"],
   },
   {
-    icon: Clock,
-    title: "Mileage Rentals",
-    description: "Affordable per-kilometer pricing for all your travel needs. Pay only for the distance you travel.",
-    features: ["Transparent pricing", "No hidden charges", "Best rates guaranteed"],
+    icon: Heart,
+    title: "Marriage Rentals",
+    description: "Make your wedding day unforgettable with our premium decorated vehicles and professional chauffeurs.",
+    features: ["Decorated vehicles", "Professional chauffeurs", "Customized packages"],
   },
 ];
 
@@ -90,18 +90,18 @@ const Services = () => {
             <div
               key={index}
               data-index={index}
-              className={`service-card group relative bg-card rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-500 border border-border hover:border-primary/30 hover-lift ${
-                visibleCards.includes(index) ? "animate-scale-in" : "opacity-0"
+              className={`service-card group relative bg-card rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] border border-border hover:border-primary/30 hover:-translate-y-3 ${
+                visibleCards.includes(index) ? "animate-fade-up" : "opacity-0"
               }`}
-              style={{ animationDelay: `${index * 0.1}s` }}
+              style={{ animationDelay: `${index * 0.15}s` }}
             >
               {/* Icon */}
-              <div className="w-14 h-14 rounded-2xl gradient-primary flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-500">
+              <div className="w-14 h-14 rounded-2xl gradient-primary flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]">
                 <service.icon className="w-7 h-7 text-secondary" />
               </div>
 
               {/* Content */}
-              <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors duration-300">
+              <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors duration-500">
                 {service.title}
               </h3>
               <p className="text-muted-foreground mb-6">{service.description}</p>
@@ -117,7 +117,7 @@ const Services = () => {
               </ul>
 
               {/* Hover accent */}
-              <div className="absolute inset-x-0 bottom-0 h-1 gradient-primary rounded-b-2xl scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
+              <div className="absolute inset-x-0 bottom-0 h-1 gradient-primary rounded-b-2xl scale-x-0 group-hover:scale-x-100 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] origin-left" />
             </div>
           ))}
         </div>
