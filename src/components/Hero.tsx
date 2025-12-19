@@ -101,25 +101,25 @@ const Hero = () => {
           </div>
 
           {/* Right Content - Floating Cars */}
-          <div className="relative flex items-center justify-center h-[500px] lg:h-[600px] animate-slide-in-right" style={{
+          <div className="relative flex items-center justify-center h-[400px] lg:h-[450px] animate-slide-in-right" style={{
           animationDelay: "0.3s",
           opacity: 0,
           animationFillMode: "forwards"
         }}>
             {/* Background glow */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-[400px] h-[400px] lg:w-[500px] lg:h-[500px] bg-gradient-to-br from-primary/20 via-primary/10 to-transparent rounded-full blur-2xl animate-pulse-glow" />
+              <div className="w-[350px] h-[350px] lg:w-[400px] lg:h-[400px] bg-gradient-to-br from-primary/20 via-primary/10 to-transparent rounded-full blur-2xl animate-pulse-glow" />
             </div>
             
             {/* Swift Dzire - Top Left */}
-            <div className="absolute top-0 left-0 lg:left-4 z-20 animate-float" style={{ animationDelay: "0s" }}>
+            <div className="absolute top-4 left-4 lg:left-8 z-20 animate-float" style={{ animationDelay: "0s" }}>
               <div className="relative group">
                 <img 
                   src={swiftDzireImg} 
                   alt="Swift Dzire" 
-                  className="w-48 lg:w-56 rounded-2xl shadow-2xl border-2 border-primary/20 transition-transform duration-500 group-hover:scale-105" 
+                  className="w-40 lg:w-48 rounded-xl shadow-2xl border-2 border-primary/20 transition-transform duration-500 group-hover:scale-105" 
                 />
-                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-secondary text-xs font-bold rounded-full shadow-lg">
+                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-primary text-secondary text-xs font-bold rounded-full shadow-lg">
                   Swift Dzire
                 </div>
               </div>
@@ -131,38 +131,38 @@ const Hero = () => {
                 <img 
                   src={toyotaCrystaImg} 
                   alt="Toyota Crysta" 
-                  className="w-56 lg:w-64 rounded-2xl shadow-2xl border-2 border-primary/20 transition-transform duration-500 group-hover:scale-105" 
+                  className="w-44 lg:w-52 rounded-xl shadow-2xl border-2 border-primary/20 transition-transform duration-500 group-hover:scale-105" 
                 />
-                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-secondary text-xs font-bold rounded-full shadow-lg">
+                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-primary text-secondary text-xs font-bold rounded-full shadow-lg">
                   Toyota Crysta
                 </div>
               </div>
             </div>
             
             {/* Maruti Ertiga - Bottom Left */}
-            <div className="absolute bottom-0 left-8 lg:left-12 z-20 animate-float" style={{ animationDelay: "1s" }}>
+            <div className="absolute bottom-4 left-8 lg:left-16 z-20 animate-float" style={{ animationDelay: "1s" }}>
               <div className="relative group">
                 <img 
                   src={marutiErtigaImg} 
                   alt="Maruti Ertiga" 
-                  className="w-52 lg:w-60 rounded-2xl shadow-2xl border-2 border-primary/20 transition-transform duration-500 group-hover:scale-105" 
+                  className="w-42 lg:w-50 rounded-xl shadow-2xl border-2 border-primary/20 transition-transform duration-500 group-hover:scale-105" 
                 />
-                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-secondary text-xs font-bold rounded-full shadow-lg">
+                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-primary text-secondary text-xs font-bold rounded-full shadow-lg">
                   Maruti Ertiga
                 </div>
               </div>
             </div>
             
             {/* Floating badge */}
-            <div className="absolute top-20 right-0 glass rounded-2xl p-4 shadow-lg animate-float z-10" style={{
+            <div className="absolute top-2 right-2 glass rounded-xl p-3 shadow-lg animate-float z-10" style={{
             animationDelay: "1.5s"
           }}>
-              <p className="text-2xl font-bold text-primary">500+</p>
-              <p className="text-sm text-muted-foreground">Happy Customers</p>
+              <p className="text-xl font-bold text-primary">500+</p>
+              <p className="text-xs text-muted-foreground">Happy Customers</p>
             </div>
             
             {/* Rating badge */}
-            <div className="absolute bottom-24 right-8 glass rounded-2xl p-3 shadow-lg animate-float z-10" style={{
+            <div className="absolute bottom-16 right-4 glass rounded-xl p-2 shadow-lg animate-float z-10" style={{
             animationDelay: "2s"
           }}>
               <p className="font-semibold text-sm">4.9★ Rating</p>
