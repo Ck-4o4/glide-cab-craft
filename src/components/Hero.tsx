@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Phone, Shield, Clock, MapPin } from "lucide-react";
-import heroCar from "@/assets/hero-car.png";
+import swiftDzireImg from "@/assets/swift-dzire.jpg";
+import toyotaCrystaImg from "@/assets/toyota-crysta.jpg";
+import marutiErtigaImg from "@/assets/maruti-ertiga.jpg";
 const Hero = () => {
   const features = [{
     icon: Shield,
@@ -98,40 +100,73 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Right Content - Car Image */}
-          <div className="relative flex items-center justify-center animate-slide-in-right" style={{
+          {/* Right Content - Floating Cars */}
+          <div className="relative flex items-center justify-center h-[500px] lg:h-[600px] animate-slide-in-right" style={{
           animationDelay: "0.3s",
           opacity: 0,
           animationFillMode: "forwards"
         }}>
+            {/* Background glow */}
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="w-[400px] h-[400px] lg:w-[500px] lg:h-[500px] bg-gradient-to-br from-primary/20 via-primary/10 to-transparent rounded-full blur-2xl animate-pulse-glow" />
             </div>
-            <img src={heroCar} alt="Premium Taxi Service" className="relative z-10 w-full max-w-lg lg:max-w-xl animate-float drop-shadow-2xl" />
+            
+            {/* Swift Dzire - Top Left */}
+            <div className="absolute top-0 left-0 lg:left-4 z-20 animate-float" style={{ animationDelay: "0s" }}>
+              <div className="relative group">
+                <img 
+                  src={swiftDzireImg} 
+                  alt="Swift Dzire" 
+                  className="w-48 lg:w-56 rounded-2xl shadow-2xl border-2 border-primary/20 transition-transform duration-500 group-hover:scale-105" 
+                />
+                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-secondary text-xs font-bold rounded-full shadow-lg">
+                  Swift Dzire
+                </div>
+              </div>
+            </div>
+            
+            {/* Toyota Crysta - Center Right */}
+            <div className="absolute top-1/2 -translate-y-1/2 right-0 lg:right-4 z-30 animate-float" style={{ animationDelay: "0.5s" }}>
+              <div className="relative group">
+                <img 
+                  src={toyotaCrystaImg} 
+                  alt="Toyota Crysta" 
+                  className="w-56 lg:w-64 rounded-2xl shadow-2xl border-2 border-primary/20 transition-transform duration-500 group-hover:scale-105" 
+                />
+                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-secondary text-xs font-bold rounded-full shadow-lg">
+                  Toyota Crysta
+                </div>
+              </div>
+            </div>
+            
+            {/* Maruti Ertiga - Bottom Left */}
+            <div className="absolute bottom-0 left-8 lg:left-12 z-20 animate-float" style={{ animationDelay: "1s" }}>
+              <div className="relative group">
+                <img 
+                  src={marutiErtigaImg} 
+                  alt="Maruti Ertiga" 
+                  className="w-52 lg:w-60 rounded-2xl shadow-2xl border-2 border-primary/20 transition-transform duration-500 group-hover:scale-105" 
+                />
+                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-secondary text-xs font-bold rounded-full shadow-lg">
+                  Maruti Ertiga
+                </div>
+              </div>
+            </div>
             
             {/* Floating badge */}
-            <div className="absolute top-10 right-10 glass rounded-2xl p-4 shadow-lg animate-float" style={{
-            animationDelay: "1s"
+            <div className="absolute top-20 right-0 glass rounded-2xl p-4 shadow-lg animate-float z-10" style={{
+            animationDelay: "1.5s"
           }}>
               <p className="text-2xl font-bold text-primary">500+</p>
               <p className="text-sm text-muted-foreground">Happy Customers</p>
             </div>
             
-            {/* Another floating badge */}
-            <div className="absolute bottom-20 left-0 glass rounded-2xl p-4 shadow-lg animate-float" style={{
+            {/* Rating badge */}
+            <div className="absolute bottom-24 right-8 glass rounded-2xl p-3 shadow-lg animate-float z-10" style={{
             animationDelay: "2s"
           }}>
-              <div className="flex items-center gap-2">
-                <div className="flex -space-x-2">
-                  {[1, 2, 3].map(i => <div key={i} className="w-8 h-8 rounded-full bg-primary/20 border-2 border-card flex items-center justify-center text-xs font-bold">
-                      {String.fromCharCode(64 + i)}
-                    </div>)}
-                </div>
-                <div>
-                  <p className="font-semibold text-sm">4.9★ Rating</p>
-                  <p className="text-xs text-muted-foreground">Trusted Service</p>
-                </div>
-              </div>
+              <p className="font-semibold text-sm">4.9★ Rating</p>
+              <p className="text-xs text-muted-foreground">Trusted Service</p>
             </div>
           </div>
         </div>

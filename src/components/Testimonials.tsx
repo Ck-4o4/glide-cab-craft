@@ -6,28 +6,28 @@ const testimonials = [
   {
     name: "Priya Sharma",
     role: "Business Executive",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop",
-    content: "Swift Rides has transformed my daily commute. The drivers are always professional, punctual, and the vehicles are immaculately clean. Highly recommend for corporate travel!",
+    initials: "PS",
+    content: "Kanha Cabs has transformed my daily commute. The drivers are always professional, punctual, and the vehicles are immaculately clean. Highly recommend for corporate travel!",
     rating: 5,
   },
   {
     name: "Rajesh Kumar",
     role: "Frequent Traveler",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop",
-    content: "I've tried many cab services, but Swift Rides stands out. Their airport pickup service is exceptional - they even track my flight and adjust pickup time accordingly!",
+    initials: "RK",
+    content: "I've tried many cab services, but Kanha Cabs stands out. Their airport pickup service is exceptional - they even track my flight and adjust pickup time accordingly!",
     rating: 5,
   },
   {
     name: "Anita Desai",
     role: "Wedding Planner",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&auto=format&fit=crop",
-    content: "For all my client weddings, I only trust Swift Rides. Their decorated vehicles and professional chauffeurs add that extra touch of elegance to every celebration.",
+    initials: "AD",
+    content: "For all my client weddings, I only trust Kanha Cabs. Their decorated vehicles and professional chauffeurs add that extra touch of elegance to every celebration.",
     rating: 5,
   },
   {
     name: "Vikram Patel",
     role: "Tech Entrepreneur",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop",
+    initials: "VP",
     content: "The corporate account management is fantastic. Monthly billing, priority booking, and dedicated support - everything a busy professional needs.",
     rating: 5,
   },
@@ -99,11 +99,9 @@ const Testimonials = () => {
 
               {/* Author */}
               <div className="flex items-center gap-4">
-                <img
-                  src={testimonials[activeIndex].image}
-                  alt={testimonials[activeIndex].name}
-                  className="w-16 h-16 rounded-full object-cover border-4 border-primary/20"
-                />
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center border-4 border-primary/20">
+                  <span className="text-xl font-bold text-secondary">{testimonials[activeIndex].initials}</span>
+                </div>
                 <div>
                   <h4 className="font-bold text-lg text-foreground">{testimonials[activeIndex].name}</h4>
                   <p className="text-muted-foreground">{testimonials[activeIndex].role}</p>
