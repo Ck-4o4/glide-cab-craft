@@ -151,9 +151,9 @@ const Testimonials = () => {
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 pt-16 border-t border-border">
           {[
-            { number: "10K+", label: "Happy Customers" },
-            { number: "50+", label: "Professional Drivers" },
-            { number: "100+", label: "Vehicles" },
+            { number: "500+", label: "Happy Customers" },
+            { number: "5+", label: "Professional Drivers" },
+            { number: "6+", label: "Vehicles" },
             { number: "4.9", label: "Average Rating" },
           ].map((stat, index) => (
             <div key={index} className="text-center">
