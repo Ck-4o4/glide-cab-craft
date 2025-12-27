@@ -20,12 +20,6 @@ const Footer = () => {
       { name: "City Tours", href: "#services" },
       { name: "Outstation", href: "#services" },
     ],
-    support: [
-      { name: "Help Center", href: "#" },
-      { name: "Safety", href: "#" },
-      { name: "Terms of Service", href: "#" },
-      { name: "Privacy Policy", href: "#" },
-    ],
   };
 
   const socialLinks = [
@@ -54,7 +48,7 @@ const Footer = () => {
       </div>
 
       <div className="container mx-auto px-4 pt-20 pb-8">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-6">
@@ -115,21 +109,6 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-bold text-lg mb-4">Support</h4>
-            <ul className="space-y-3">
-              {footerLinks.support.map((link, index) => (
-                <li key={index}>
-                  <a
-                    href={link.href}
-                    className="text-secondary-foreground/70 hover:text-primary transition-colors duration-300"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
         {/* Bottom Bar */}
