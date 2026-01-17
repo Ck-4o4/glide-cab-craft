@@ -91,10 +91,13 @@ const Header = () => {
         </div>
 
         {/* Mobile Contact & Menu */}
-        <div className="lg:hidden flex items-center gap-3">
-          <a href="tel:+917203099935" className="flex items-center gap-1 text-foreground hover:text-primary transition-colors">
+        <div className="lg:hidden flex items-center gap-2">
+          <a 
+            href="tel:+917203099935" 
+            className="flex items-center gap-2 gradient-primary text-secondary font-semibold px-3 py-2 rounded-lg shadow-md hover:shadow-lg transition-all duration-300"
+          >
             <Phone className="w-4 h-4" />
-            <span className="text-sm font-semibold">+91 72030 99935</span>
+            <span className="text-sm">Call Now</span>
           </a>
           <button
             className="p-2 text-foreground"
