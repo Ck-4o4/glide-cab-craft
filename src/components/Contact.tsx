@@ -10,7 +10,7 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Visit Us",
-    details: ["Joggers Park", "Jamnagar, Gujarat"],
+    details: ["Samarpan Circle", "Jamnagar, Gujarat"],
   },
   {
     icon: Phone,
